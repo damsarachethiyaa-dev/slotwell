@@ -22,6 +22,25 @@ export function Manage({ shop, token }: { shop: Shop; token: string }) {
     api<Booking>("GET", `/booking/${token}`).then(setBooking, (problem: Error) => setError(problem.message));
   }, [token]);
 
+  // The shop may move or cancel it while this page is open. Nobody should stand in front of the door at the old time.
+  const known = booking && `${booking.start} ${booking.staff} ${booking.status}`;
+  useEffect(() => {
+    if (!known || mode !== "see") return;
+    const look = async () => {
+      if (document.hidden) return;
+      const now = await api<Booking>("GET", `/booking/${token}`).catch(() => null);
+      if (!now || `${now.start} ${now.staff} ${now.status}` === known) return;
+      setBooking(now);
+      toast(now.status === "cancelled" ? "The shop has cancelled this appointment." : "The shop has changed this appointment.");
+    };
+    const timer = setInterval(look, 5000);
+    document.addEventListener("visibilitychange", look);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", look);
+    };
+  }, [known, mode, token, toast]);
+
   const move = useAction(async () => {
     try {
       setBooking(await api<Booking>("POST", `/booking/${token}/move`, { start, staff: booking!.staff }));

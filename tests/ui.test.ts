@@ -158,6 +158,25 @@ describe("in the browser", { timeout: 100_000 }, () => {
       await b.waitForFunction((label) => !document.querySelector(`.hour button[aria-label="${label}"]`), taken);
     });
 
+    it("the customer's open page follows when the shop moves the appointment", async () => {
+      const [guest, owner] = await Promise.all([open(base), signIn()]);
+      await guest.getByRole("radio", { name: "Nimal" }).check();
+      await nextMonth(guest);
+      await freeDay(guest).nth(8).click();
+      await guest.locator(".hour button").first().click();
+      await guest.getByLabel("Name").fill("Follow Me");
+      await guest.getByLabel("Email").fill("follow@example.com");
+      await guest.getByRole("button", { name: "Book this time" }).click();
+      await guest.getByRole("heading", { name: "See you then, Follow" }).waitFor();
+      const [found] = await owner.evaluate(() => fetch("/api/owner/customers?search=follow@").then((res) => res.json()));
+      const { appointments } = await owner.evaluate((id) => fetch(`/api/owner/customers/${id}`).then((res) => res.json()), found.id);
+      // 21:00 on the clock of the shop is always free.
+      const start = appointments[0].start - (appointments[0].start + 5.5 * 3_600_000) % 86_400_000 + 21 * 3_600_000;
+      await owner.evaluate(([id, at]) => fetch(`/api/owner/appointments/${id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ start: at }) }), [appointments[0].id, start]);
+      await guest.getByText("The shop has changed this appointment.").waitFor({ timeout: 9000 });
+      assert.equal(await guest.locator(".ticket-time").textContent(), "21:00");
+    });
+
     it("ten quick presses on one spot go ten days on, and ten days back", async () => {
       const page = await signIn();
       const title = page.locator(".calendar h1");
