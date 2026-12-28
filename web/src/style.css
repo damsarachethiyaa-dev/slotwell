@@ -186,8 +186,8 @@ label:has(input[type="radio"]:focus-visible) { outline: 3px solid var(--ink); ou
 
 .calendar { display: flex; flex-direction: column; height: calc(100dvh - 62px); }
 .calendar > header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px clamp(14px, 2.4vw, 32px); }
-.calendar h1 { font-size: 1.7rem; padding-top: 4px; }
-.calendar header > div:first-child { min-width: 300px; }
+/* As wide as "Wednesday 29 September", so the arrows beside it never move away from under the pointer. */
+.calendar h1 { font-size: 1.7rem; padding-top: 4px; min-width: 12.1em; }
 .calendar header > .main { margin-left: auto; }
 .calendar header input { width: 160px; }
 .calendar header select { width: 150px; }

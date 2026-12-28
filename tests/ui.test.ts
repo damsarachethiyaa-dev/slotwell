@@ -158,6 +158,22 @@ describe("in the browser", { timeout: 100_000 }, () => {
       await b.waitForFunction((label) => !document.querySelector(`.hour button[aria-label="${label}"]`), taken);
     });
 
+    it("ten quick presses on one spot go ten days on, and ten days back", async () => {
+      const page = await signIn();
+      const title = page.locator(".calendar h1");
+      const first = await title.textContent();
+      const seen = new Set([first]);
+      for (const name of ["Next day", "Day before"]) {
+        const box = (await page.getByRole("button", { name }).boundingBox())!;
+        for (let i = 0; i < 10; i++) {
+          await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+          seen.add(await title.textContent());
+        }
+        if (name === "Next day") assert.equal(seen.size, 11);
+      }
+      assert.equal(await title.textContent(), first);
+    });
+
     it("the owner adds, drags, finishes and cancels appointments", async () => {
       const page = await signIn();
       await page.getByRole("button", { name: "Next day" }).click();
