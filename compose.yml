@@ -1,0 +1,13 @@
+services:
+  slotwell:
+    build: .
+    restart: unless-stopped
+    ports: ["${PORT:-4600}:4600"]
+    volumes: ["slotwell:/data"]
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:${PORT:-4600}}
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-bookings@localhost}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+volumes:
+  slotwell:

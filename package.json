@@ -1,0 +1,37 @@
+{
+  "name": "slotwell",
+  "version": "1.0.0",
+  "description": "Online appointment booking for small businesses",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "start": "node server/main.ts",
+    "build": "vite build web",
+    "dev": "vite web",
+    "check": "tsc -p tsconfig.json",
+    "test": "node --test tests/server.test.ts",
+    "test:ui": "node --test tests/ui.test.ts",
+    "sample": "node tests/sample.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/overpass": "^6.0.1",
+    "lucide-react": "^1.96.0",
+    "nodemailer": "^11.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
