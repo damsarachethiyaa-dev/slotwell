@@ -82,4 +82,4 @@ On the internet, put it behind a reverse proxy with https.
 
 ## Licence
 
-[MIT](LICENSE). Made by Chethiya Rathnasekara. The typeface is [Overpass](https://github.com/RedHatOfficial/Overpass) (SIL Open Font License).
+[MIT](LICENSE). Made by Chethiya Rathnasekara. The typeface is [Figtree](https://github.com/erikdkennedy/figtree) (SIL Open Font License).

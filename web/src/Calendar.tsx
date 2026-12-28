@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as Pointer } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as Pointer } from "react";
 import type { Appointment, Customer, OwnerView, StaffMember, Status } from "../../server/types.ts";
 import { api } from "./api.ts";
 import { STATE } from "./Customers.tsx";
@@ -222,7 +222,7 @@ function Lane({ column, view, from, to, now, list, onNew, onOpen, onMove }: {
         const person = view.staff.find((p) => p.id === one.staff);
         return (
           <button key={one.id} className="event" title={`${clock(minutes)} ${one.name}, ${one.serviceName}`} data-status={one.status} data-dragging={dragging || undefined} data-short={size < 40 || undefined}
-            style={{ top: top(minutes), height: (size / 60) * HOUR - 2, left: `${(spot.lane / spot.of) * 100}%`, width: `calc(${100 / spot.of}% - 3px)`, background: person?.color ?? "#d9d9d9", ...(dragging && { transform: `translateX(${drag.x}px)` }) }}
+            style={{ top: top(minutes), height: (size / 60) * HOUR - 2, left: `${(spot.lane / spot.of) * 100}%`, width: `calc(${100 / spot.of}% - 3px)`, "--tint": person?.color ?? "#d9d9d9", ...(dragging && { transform: `translateX(${drag.x}px)` }) } as CSSProperties}
             onPointerDown={(e) => down(e, one)} onPointerMove={(e) => move(e, one)} onPointerUp={() => up(one)} onPointerCancel={() => setDrag(null)}
             onClick={() => !drag?.moved && onOpen(one.id)}>
             <b>{(column.staff || dragging) && `${clock(minutes)} `}{one.name}</b><span>{one.serviceName}{one.status === "done" ? ", done" : one.status === "missed" ? ", did not come" : ""}</span>

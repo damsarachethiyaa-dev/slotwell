@@ -1,4 +1,4 @@
-import "@fontsource-variable/overpass/index.css";
+import "@fontsource-variable/figtree/index.css";
 import "./style.css";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
