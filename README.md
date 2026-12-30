@@ -25,7 +25,14 @@ The business and the people in the pictures are invented.
 - Customers with their history, missed visits and private notes, and a way to delete them
 - Rules: how early, how late and how far ahead people can book
 
-## Try it
+## Download for Windows
+
+1. Download [Slotwell-Windows.zip](https://github.com/damsarachethiyaa-dev/slotwell/releases/latest/download/Slotwell-Windows.zip) and unpack it.
+2. Double-click **Start Slotwell**, or **Try the sample shop** to look around in an invented barber shop.
+
+Nothing has to be installed. Windows may warn about a file from the internet: **More info → Run anyway**.
+
+## Run it from the code
 
 Needs [Node.js 26](https://nodejs.org).
 
